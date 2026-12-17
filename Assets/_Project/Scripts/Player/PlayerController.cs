@@ -31,6 +31,11 @@ namespace LastOrders.Player
         Health health;
         HitReaction reaction;
         Vector2 moveInput;
+        bool hasHorizontalLimits;
+        Vector2 horizontalLimits;
+
+        /// <summary>Lowest (x) and highest (y) Y the player can walk to. Enemies use it to stay on the floor.</summary>
+        public Vector2 DepthLimits => depthLimits;
 
         public int Facing { get; private set; } = 1;
         public bool IsAttacking { get; set; }
@@ -66,8 +71,20 @@ namespace LastOrders.Player
 
             Vector2 p = rb.position;
             float clampedY = Mathf.Clamp(p.y, depthLimits.x, depthLimits.y);
-            if (!Mathf.Approximately(clampedY, p.y)) rb.position = new Vector2(p.x, clampedY);
+            float clampedX = hasHorizontalLimits ? Mathf.Clamp(p.x, horizontalLimits.x, horizontalLimits.y) : p.x;
+            if (!Mathf.Approximately(clampedY, p.y) || !Mathf.Approximately(clampedX, p.x))
+                rb.position = new Vector2(clampedX, clampedY);
         }
+
+        /// <summary>Keeps the player between <paramref name="minX"/> and <paramref name="maxX"/>, e.g. inside a locked fight.</summary>
+        public void SetHorizontalLimits(float minX, float maxX)
+        {
+            hasHorizontalLimits = true;
+            horizontalLimits = new Vector2(minX, maxX);
+        }
+
+        /// <summary>Lets the player walk freely left and right again.</summary>
+        public void ClearHorizontalLimits() => hasHorizontalLimits = false;
 
         public void SetFacing(int direction)
         {
