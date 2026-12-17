@@ -4,8 +4,10 @@ namespace LastOrders.Core
 {
     /// <summary>
     /// Smoothly follows the player left/right and handles screen shake.
+    /// Can be locked to a fixed X during fights (see <see cref="LockAt"/>).
     /// Put this on the Main Camera.
     /// </summary>
+    [RequireComponent(typeof(Camera))]
     public class CameraController : MonoBehaviour
     {
         public static CameraController Instance { get; private set; }
@@ -17,27 +19,33 @@ namespace LastOrders.Core
         [SerializeField] bool followY = false;
         [SerializeField] float offsetY = 1f;
 
+        Camera cam;
         Vector3 basePosition;
         Vector3 velocity;
         float shakeTimeLeft;
         float shakeStrength;
+        bool isLocked;
+        float lockedCenterX;
+
+        /// <summary>True while the camera is locked for a fight.</summary>
+        public bool IsLocked => isLocked;
+
+        /// <summary>Half the visible width of the view in world units.</summary>
+        public float ViewHalfWidth => cam.orthographicSize * cam.aspect;
 
         void Awake()
         {
             Instance = this;
+            cam = GetComponent<Camera>();
             basePosition = transform.position;
         }
 
         void LateUpdate()
         {
-            if (target != null)
-            {
-                Vector3 desired = new Vector3(
-                    target.position.x + offsetX,
-                    followY ? target.position.y + offsetY : basePosition.y,
-                    basePosition.z);
-                basePosition = Vector3.SmoothDamp(basePosition, desired, ref velocity, smoothTime);
-            }
+            float desiredX = isLocked ? lockedCenterX : (target != null ? target.position.x + offsetX : basePosition.x);
+            float desiredY = !isLocked && followY && target != null ? target.position.y + offsetY : basePosition.y;
+            Vector3 desired = new(desiredX, desiredY, basePosition.z);
+            basePosition = Vector3.SmoothDamp(basePosition, desired, ref velocity, smoothTime);
 
             Vector3 shake = Vector3.zero;
             if (shakeTimeLeft > 0f)
@@ -49,6 +57,17 @@ namespace LastOrders.Core
             transform.position = basePosition + shake;
         }
 
+        /// <summary>Stops following the target and holds the view centred on <paramref name="centerX"/>.</summary>
+        public void LockAt(float centerX)
+        {
+            isLocked = true;
+            lockedCenterX = centerX;
+        }
+
+        /// <summary>Resumes following the target.</summary>
+        public void Unlock() => isLocked = false;
+
+        /// <summary>Starts a screen shake. Stronger shakes override weaker ones already playing.</summary>
         public static void Shake(float strength, float duration = 0.12f)
         {
             if (Instance == null || strength <= 0f) return;
