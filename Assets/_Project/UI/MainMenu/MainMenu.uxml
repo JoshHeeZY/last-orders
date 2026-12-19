@@ -1,0 +1,39 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="MainMenu.uss" />
+    <ui:VisualElement name="root" class="menu-root" picking-mode="Ignore">
+        <ui:VisualElement name="title-block" class="title-block" picking-mode="Ignore">
+            <ui:Label name="title" text="LAST ORDERS" class="title" />
+            <ui:Label name="tagline" text="CLOSING TIME. NOBODY'S LEAVING." class="tagline" />
+        </ui:VisualElement>
+
+        <ui:Label name="press-prompt" text="PRESS ANY KEY" class="press-prompt" />
+
+        <ui:VisualElement name="menu-panel" class="menu-panel menu-panel--hidden hidden">
+
+            <ui:VisualElement name="main-panel" class="panel">
+                <ui:Button name="start-button" text="START" class="menu-button" />
+                <ui:Button name="options-button" text="OPTIONS" class="menu-button" />
+                <ui:Button name="credits-button" text="CREDITS" class="menu-button" />
+                <ui:Button name="quit-button" text="QUIT" class="menu-button" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="options-panel" class="panel hidden">
+                <ui:Label text="OPTIONS" class="panel-header" />
+                <ui:Label text="VOLUME" class="panel-label" />
+                <ui:Slider name="volume-slider" low-value="0" high-value="1" value="0.8" class="menu-slider" />
+                <ui:Toggle name="fullscreen-toggle" label="FULLSCREEN" class="menu-toggle" />
+                <ui:Button name="options-back-button" text="BACK" class="menu-button menu-button--small" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="credits-panel" class="panel hidden">
+                <ui:Label text="CREDITS" class="panel-header" />
+                <ui:Label text="A game by JoshHeeZY" class="panel-label" />
+                <ui:Label text="Fonts: Black Ops One by James Grieshaber (OFL)&#10;Special Elite by Astigmatic (Apache 2.0)" class="panel-small" />
+                <ui:Button name="credits-back-button" text="BACK" class="menu-button menu-button--small" />
+            </ui:VisualElement>
+
+        </ui:VisualElement>
+
+        <ui:VisualElement name="impact-flash" class="impact-flash" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>
