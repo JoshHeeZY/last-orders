@@ -7,8 +7,8 @@ using UnityEngine;
 namespace LastOrders.Enemies
 {
     /// <summary>
-    /// A fight area. When the player walks in, the camera locks, the player is kept on screen,
-    /// and enemies spawn in waves from off-screen. Clearing the last wave unlocks everything.
+    /// A fight area. When the player walks in (or on level load, if enabled), the camera locks, the player is kept
+    /// on screen, and enemies spawn in waves from off-screen. Waves can overlap. Clearing the last wave unlocks everything.
     /// Needs a trigger BoxCollider2D wide enough for the player to walk into.
     /// </summary>
     [RequireComponent(typeof(BoxCollider2D))]
@@ -32,11 +32,16 @@ namespace LastOrders.Enemies
         {
             public float delayBeforeWave = 0.75f;
             public float delayBetweenSpawns = 0.35f;
+            [Tooltip("The next wave starts once this many enemies (or fewer) are left alive, so fights overlap. " +
+                     "0 = wait until everyone is down. Ignored for the last wave.")]
+            [Min(0)] public int startNextWaveWhenAliveAtOrBelow;
             public SpawnEntry[] spawns;
         }
 
         const string PlayerTag = "Player";
 
+        [Tooltip("Start as soon as the level loads instead of waiting for the player to walk into the trigger.")]
+        [SerializeField] bool startOnLevelLoad;
         [SerializeField] Wave[] waves;
 
         [Header("Placement")]
@@ -77,12 +82,26 @@ namespace LastOrders.Enemies
             if (Active == this) Active = null;
         }
 
+        void Start()
+        {
+            if (!startOnLevelLoad) return;
+
+            var player = GameObject.FindWithTag(PlayerTag);
+            var playerController = player != null ? player.GetComponent<PlayerController>() : null;
+            if (playerController != null) Begin(playerController);
+        }
+
         void OnTriggerEnter2D(Collider2D other)
         {
-            if (hasStarted) return;
-
             var playerController = other.GetComponentInParent<PlayerController>();
             if (playerController == null || !playerController.CompareTag(PlayerTag)) return;
+
+            Begin(playerController);
+        }
+
+        void Begin(PlayerController playerController)
+        {
+            if (hasStarted) return;
 
             hasStarted = true;
             StartCoroutine(RunEncounter(playerController));
@@ -122,8 +141,13 @@ namespace LastOrders.Enemies
                     }
                 }
 
-                yield return new WaitUntil(() => aliveCount <= 0);
+                bool isLastWave = waveIndex == TotalWaves - 1;
+                int aliveThreshold = isLastWave ? 0 : wave.startNextWaveWhenAliveAtOrBelow;
+                yield return new WaitUntil(() => aliveCount <= aliveThreshold);
             }
+
+            // Overlapping waves can leave stragglers; the encounter only clears once everyone is down.
+            yield return new WaitUntil(() => aliveCount <= 0);
 
             if (cameraController != null) cameraController.Unlock();
             playerController.ClearHorizontalLimits();

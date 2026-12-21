@@ -160,3 +160,29 @@
     background-color: rgb(0, 0, 0);
     opacity: 1;
 }
+
+/* ---------- Test skip button (editor / development builds only) ---------- */
+
+.test-skip-button {
+    position: absolute;
+    top: 24px;
+    left: 32px;
+    padding: 8px 18px 6px 18px;
+    margin: 0;
+    background-color: rgba(8, 6, 7, 0.85);
+    border-width: 2px;
+    border-radius: 0;
+    border-color: rgb(150, 12, 12);
+    -unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/SpecialElite-Regular.ttf");
+    font-size: 22px;
+    letter-spacing: 4px;
+    color: rgb(230, 224, 210);
+}
+
+.test-skip-button:hover {
+    background-color: rgb(150, 12, 12);
+}
+
+.test-skip-button--hidden {
+    display: none;
+}

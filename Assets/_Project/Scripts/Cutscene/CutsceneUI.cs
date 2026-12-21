@@ -17,6 +17,7 @@ namespace LastOrders.Cutscene
         const string ArrowHiddenClass = "continue-arrow--hidden";
         const string ArrowBobClass = "continue-arrow--bob";
         const string SkipActiveClass = "skip-hint--active";
+        const string TestSkipHiddenClass = "test-skip-button--hidden";
         const string HiddenTextTag = "<alpha=#00>";
         const long ArrowBobIntervalMs = 450;
         const float FullPercent = 100f;
@@ -36,6 +37,10 @@ namespace LastOrders.Cutscene
         VisualElement skipHint;
         VisualElement skipFill;
         VisualElement fade;
+        Button testSkipButton;
+
+        /// <summary>Fired when the testing-only skip button is clicked.</summary>
+        public event System.Action TestSkipClicked;
 
         /// <summary>Current black fade opacity (0 = clear, 1 = black).</summary>
         public float FadeAmount { get; private set; } = 1f;
@@ -52,10 +57,25 @@ namespace LastOrders.Cutscene
             skipHint = root.Q("skip-hint");
             skipFill = root.Q("skip-fill");
             fade = root.Q("fade");
+            testSkipButton = root.Q<Button>("test-skip-button");
+            if (testSkipButton != null) testSkipButton.clicked += HandleTestSkipClicked;
 
             continueArrow.schedule.Execute(() => continueArrow.ToggleInClassList(ArrowBobClass)).Every(ArrowBobIntervalMs);
             SetFade(FadeAmount);
             SetSkipProgress(0f);
+        }
+
+        void OnDisable()
+        {
+            if (testSkipButton != null) testSkipButton.clicked -= HandleTestSkipClicked;
+        }
+
+        void HandleTestSkipClicked() => TestSkipClicked?.Invoke();
+
+        /// <summary>Shows or hides the testing-only skip button.</summary>
+        public void SetTestSkipButtonVisible(bool visible)
+        {
+            testSkipButton?.EnableInClassList(TestSkipHiddenClass, !visible);
         }
 
         /// <summary>

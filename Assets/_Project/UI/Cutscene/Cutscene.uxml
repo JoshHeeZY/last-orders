@@ -18,5 +18,8 @@
         </ui:VisualElement>
 
         <ui:VisualElement name="fade" class="fade" picking-mode="Ignore" />
+
+        <!-- Testing only: shown in the editor and development builds. Above the fade so it's usable during fades. -->
+        <ui:Button name="test-skip-button" text="SKIP (TAB)" class="test-skip-button test-skip-button--hidden" />
     </ui:VisualElement>
 </ui:UXML>

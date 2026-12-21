@@ -55,6 +55,12 @@ namespace LastOrders.Enemies
         [SerializeField] float tokenRetryInterval = 0.3f;
         [Tooltip("Only ask for an attack token within this distance of the player, so far-away enemies don't hog turns.")]
         [SerializeField] float tokenRequestRange = 4.5f;
+        [Tooltip("Further than this from their waiting spot, enemies walk at full speed instead of the slower wait speed.")]
+        [SerializeField] float waitCatchUpDistance = 1.5f;
+
+        [Header("Entering the fight")]
+        [Tooltip("Speed multiplier while outside the encounter arena (i.e. running in from off-screen).")]
+        [SerializeField] float entrySpeedMultiplier = 1.25f;
 
         [Header("Charge attack (optional, e.g. Footy lad)")]
         [Tooltip("Instead of swinging up close, wind up from a distance and dash along the lane.")]
@@ -194,12 +200,27 @@ namespace LastOrders.Enemies
             }
 
             if (player != null && state == State.Chase)
-                MoveTowards(AttackSpot(), moveSpeed);
+                MoveTowards(AttackSpot(), moveSpeed * EntryBoost());
             else if (player != null && state == State.Wait)
-                MoveTowards(WaitSpot(), moveSpeed * waitMoveSpeedMultiplier);
+                MoveTowards(WaitSpot(), WaitMoveSpeed());
             else
                 rb.linearVelocity = Vector2.MoveTowards(rb.linearVelocity, Vector2.zero,
                                                         stopDeceleration * Time.fixedDeltaTime);
+        }
+
+        // Sprint in from off-screen so new arrivals join the fight quickly.
+        float EntryBoost()
+        {
+            bool outsideArena = hasArena && (rb.position.x < arenaLimits.x || rb.position.x > arenaLimits.y);
+            return outsideArena ? entrySpeedMultiplier : 1f;
+        }
+
+        // Slow, menacing shuffle near the waiting spot; full speed when far away from it.
+        float WaitMoveSpeed()
+        {
+            bool farFromSpot = Vector2.Distance(rb.position, WaitSpot()) > waitCatchUpDistance;
+            float speed = farFromSpot ? moveSpeed : moveSpeed * waitMoveSpeedMultiplier;
+            return speed * EntryBoost();
         }
 
         bool IsInAttackPosition(Vector2 toPlayer)
