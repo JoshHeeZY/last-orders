@@ -5208,7 +5208,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bbc2f01b1ae26c44eb7236de56ef89f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LastOrders.UI.MainMenuController
-  gameSceneName: TestPub
+  gameSceneName: IntroCutscene
   batSwing: {fileID: 1906050041}
   delayAfterImpact: 0.4
   impactShakeStrength: 0.25

@@ -43,5 +43,27 @@ namespace LastOrders.Core
                 || (mouse != null && mouse.leftButton.wasPressedThisFrame)
                 || (pad != null && pad.buttonWest.wasPressedThisFrame);
         }
+
+        /// <summary>Confirm / advance dialogue: Space, Enter, J, left mouse, or A / Cross on a gamepad.</summary>
+        public static bool ConfirmPressed()
+        {
+            var kb = Keyboard.current;
+            var mouse = Mouse.current;
+            var pad = Gamepad.current;
+
+            return (kb != null && (kb.spaceKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame || kb.jKey.wasPressedThisFrame))
+                || (mouse != null && mouse.leftButton.wasPressedThisFrame)
+                || (pad != null && pad.buttonSouth.wasPressedThisFrame);
+        }
+
+        /// <summary>Held to skip a cutscene: Escape, or Start on a gamepad.</summary>
+        public static bool SkipHeld()
+        {
+            var kb = Keyboard.current;
+            var pad = Gamepad.current;
+
+            return (kb != null && kb.escapeKey.isPressed)
+                || (pad != null && pad.startButton.isPressed);
+        }
     }
 }

@@ -1,0 +1,162 @@
+/* Same palette as the main menu.
+   off-white   rgb(230, 224, 210)
+   blood red   rgb(150, 12, 12)   bright: rgb(205, 25, 25)
+   near-black  rgb(8, 6, 7)
+*/
+
+.cutscene-root {
+    flex-grow: 1;
+}
+
+/* ---------- Letterbox ---------- */
+
+.letterbox {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 96px;
+    background-color: rgb(0, 0, 0);
+    translate: 0 0;
+    transition-property: translate;
+    transition-duration: 0.6s;
+    transition-timing-function: ease-in-out-sine;
+}
+
+.letterbox--top {
+    top: 0;
+}
+
+.letterbox--bottom {
+    bottom: 0;
+}
+
+.letterbox--top.letterbox--hidden {
+    translate: 0 -100%;
+}
+
+.letterbox--bottom.letterbox--hidden {
+    translate: 0 100%;
+}
+
+/* ---------- Dialogue box ---------- */
+
+.dialogue-box {
+    position: absolute;
+    left: 220px;
+    right: 220px;
+    bottom: 120px;
+    min-height: 200px;
+    padding: 46px 56px 34px 56px;
+    background-color: rgba(8, 6, 7, 0.9);
+    border-width: 2px;
+    border-color: rgba(230, 224, 210, 0.35);
+    border-left-width: 6px;
+    border-left-color: rgb(150, 12, 12);
+    opacity: 1;
+    translate: 0 0;
+    transition-property: opacity, translate;
+    transition-duration: 0.2s;
+    transition-timing-function: ease-out;
+}
+
+.dialogue-box--hidden {
+    opacity: 0;
+    translate: 0 24px;
+}
+
+.dialogue-speaker {
+    position: absolute;
+    top: -26px;
+    left: 30px;
+    padding: 6px 18px 4px 18px;
+    background-color: rgb(150, 12, 12);
+    -unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/BlackOpsOne-Regular.ttf");
+    font-size: 34px;
+    letter-spacing: 3px;
+    color: rgb(230, 224, 210);
+}
+
+.dialogue-text {
+    -unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/SpecialElite-Regular.ttf");
+    font-size: 40px;
+    color: rgb(230, 224, 210);
+    white-space: normal;
+    margin: 0;
+    padding: 0;
+}
+
+/* Down-pointing chevron drawn from two borders. */
+.continue-arrow {
+    position: absolute;
+    right: 34px;
+    bottom: 26px;
+    width: 18px;
+    height: 18px;
+    border-right-width: 4px;
+    border-bottom-width: 4px;
+    border-color: rgb(205, 25, 25);
+    rotate: 45deg;
+    opacity: 1;
+    translate: 0 0;
+    transition-property: opacity, translate;
+    transition-duration: 0.45s;
+    transition-timing-function: ease-in-out-sine;
+}
+
+.continue-arrow--bob {
+    translate: 0 6px;
+}
+
+.continue-arrow--hidden {
+    opacity: 0;
+}
+
+/* ---------- Skip hint ---------- */
+
+.skip-hint {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    align-items: flex-end;
+    opacity: 0.45;
+    transition-property: opacity;
+    transition-duration: 0.15s;
+}
+
+.skip-hint--active {
+    opacity: 1;
+}
+
+.skip-label {
+    -unity-font-definition: url("project://database/Assets/_Project/Art/Fonts/SpecialElite-Regular.ttf");
+    font-size: 22px;
+    letter-spacing: 6px;
+    color: rgb(230, 224, 210);
+    margin: 0;
+    padding: 0;
+}
+
+.skip-track {
+    width: 100%;
+    height: 3px;
+    margin-top: 6px;
+    background-color: rgba(230, 224, 210, 0.2);
+}
+
+.skip-fill {
+    height: 100%;
+    width: 0;
+    background-color: rgb(205, 25, 25);
+}
+
+/* ---------- Fade ---------- */
+
+.fade {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: rgb(0, 0, 0);
+    opacity: 1;
+}

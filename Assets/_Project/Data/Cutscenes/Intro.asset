@@ -1,0 +1,577 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 397d78e6b24e6be4f9e1eac42480624f, type: 3}
+  m_Name: Intro
+  m_EditorClassIdentifier: Assembly-CSharp::LastOrders.Cutscene.CutsceneData
+  nextSceneName: TestPub
+  steps:
+  - type: 12
+    waitForCompletion: 1
+    actorId: 
+    speaker: 
+    text: 
+    poseName: 
+    position: {x: 0, y: 0}
+    duration: 0
+    value: 0
+    flag: 1
+    sound: {fileID: 0}
+  - type: 8
+    waitForCompletion: 0
+    actorId: 
+    speaker: 
+    text: 
+    poseName: 
+    position: {x: -6.8, y: 1.4}
+    duration: 6
+    value: 3.2
+    flag: 0
+    sound: {fileID: 0}
+  - type: 9
+    waitForCompletion: 1
+    actorId: 
+    speaker: 
+    text: 
+    poseName: 
+    position: {x: 0, y: 0}
+    duration: 2.5
+    value: 0
+    flag: 0
+    sound: {fileID: 0}
+  - type: 7
+    waitForCompletion: 1
+    actorId: 
+    speaker: 
+    text: 
+    poseName: 
+    position: {x: 0, y: 0}
+    duration: 0.6
+    value: 0
+    flag: 0
+    sound: {fileID: 0}
+  - type: 0
+    waitForCompletion: 1
+    actorId: 
+    speaker: MICK
+    text: Quiet one tonight.
+    poseName: 
+    position: {x: 0, y: 0}
+    duration: 0
+    value: 0
+    flag: 0
+    sound: {fileID: 0}
+  - type: 0
+    waitForCompletion: 1
+    actorId: 
+    speaker: DAZZA
+    text: Quiet's good. Quiet means I get home.
+    poseName: 
+    position: {x: 0, y: 0}
+    duration: 0
+    value: 0
+    flag: 0
+    sound: {fileID: 0}
+  - type: 2
+    waitForCompletion: 0
+    actorId: Mick
+    speaker: 
+    text: 
+    poseName: Worried
+    position: {x: 0, y: 0}
+    duration: 0.5
+    value: 0
+    flag: 0
+    sound: {fileID: 0}
+  - type: 0
+    waitForCompletion: 1
+    actorId: 
+    speaker: MICK
+    text: ...Kearney's lot came by this afternoon. Said the "rent" doubled.
+    poseName: 
+    position: {x: 0, y: 0}
+    duration: 0
+    value: 0
+    flag: 0
+    sound: {fileID: 0}
+  - type: 2
+    waitForCompletion: 0
+    actorId: Dazza
+    speaker: 
+    text: 
+    poseName: Lean
+    position: {x: 0, y: 0}
+    duration: 0.3
+    value: 0
+    flag: 0
+    sound: {fileID: 0}
+  - type: 0
+    waitForCompletion: 1
+    actorId: 
+    speaker: DAZZA
+    text: You told them where to stick it.
+    poseName: 
+    position: {x: 0, y: 0}
+    duration: 0
+    value: 0
+    flag: 0
+    sound: {fileID: 0}
+  - type: 0
+    waitForCompletion: 1
+    actorId: 
+    speaker: MICK
+    text: I told them I'd think about it.
+    poseName: 
+    position: {x: 0, y: 0}
+    duration: 0
+    value: 0
+    flag: 0
+    sound: {fileID: 0}
+  - type: 1
+    waitForCompletion: 1
+    actorId: 
+    speaker: 
+    text: 
+    poseName: 
+    position: {x: 0, y: 0}
+    duration: 0
+    value: 0
+    flag: 0
+    sound: {fileID: 0}
+  - type: 2
+    waitForCompletion: 1
+    actorId: Dazza
+    speaker: 
+    text: 
+    poseName: Stand
+    position: {x: 0, y: 0}
+    duration: 0.6
+    value: 0
+    flag: 0
+    sound: {fileID: 0}
+  - type: 7
+    waitForCompletion: 1
+    actorId: 
+    speaker: 
+    text: 
+    poseName: 
+    position: {x: 0, y: 0}
+    duration: 1
+    value: 0
+    flag: 0
+    sound: {fileID: 0}
+  - type: 0
+    waitForCompletion: 1
+    actorId: 
+    speaker: DAZZA
+    text: Mick.
+    poseName: 
+    position: {x: 0, y: 0}
+    duration: 0
+    value: 0
+    flag: 0
+    sound: {fileID: 0}
+  - type: 0
+    waitForCompletion: 1
+    actorId: 
+    speaker: MICK
+    text: I know, I know.
+    poseName: 
+    position: {x: 0, y: 0}
+    duration: 0
+    value: 0
+    flag: 0
+    sound: {fileID: 0}
+  - type: 1
+    waitForCompletion: 1
+    actorId: 
+    speaker: 
+    text: 
+    poseName: 
+    position: {x: 0, y: 0}
+    duration: 0
+    value: 0
+    flag: 0
+    sound: {fileID: 0}
+  - type: 11
+    waitForCompletion: 0
+    actorId: Headlights
+    speaker: 
+    text: 
+    poseName: 
+    position: {x: 0, y: 0}
+    duration: 0.4
+    value: 1.8
+    flag: 0
+    sound: {fileID: 0}
+  - type: 4
+    waitForCompletion: 0
+    actorId: Headlights
+    speaker: 
+    text: 
+    poseName: 
+    position: {x: -13, y: 2.6}
+    duration: 2.6
+    value: 0
+    flag: 0
+    sound: {fileID: 0}
+  - type: 8
+    waitForCompletion: 0
+    actorId: 
+    speaker: 
+    text: 
+    poseName: 
+    position: {x: -4.5, y: 1.3}
+    duration: 1.2
+    value: 3.6
+    flag: 0
+    sound: {fileID: 0}
+  - type: 7
+    waitForCompletion: 1
+    actorId: 
+    speaker: 
+    text: 
+    poseName: 
+    position: {x: 0, y: 0}
+    duration: 0.4
+    value: 0
+    flag: 0
+    sound: {fileID: 0}
+  - type: 5
+    waitForCompletion: 1
+    actorId: Dazza
+    speaker: 
+    text: 
+    poseName: 
+    position: {x: 0, y: 0}
+    duration: 0
+    value: 1
+    flag: 0
+    sound: {fileID: 0}
+  - type: 2
+    waitForCompletion: 0
+    actorId: Mick
+    speaker: 
+    text: 
+    poseName: LookUp
+    position: {x: 0, y: 0}
+    duration: 0.3
+    value: 0
+    flag: 0
+    sound: {fileID: 0}
+  - type: 7
+    waitForCompletion: 1
+    actorId: 
+    speaker: 
+    text: 
+    poseName: 
+    position: {x: 0, y: 0}
+    duration: 1.6
+    value: 0
+    flag: 0
+    sound: {fileID: 0}
+  - type: 11
+    waitForCompletion: 0
+    actorId: Headlights
+    speaker: 
+    text: 
+    poseName: 
+    position: {x: 0, y: 0}
+    duration: 0.6
+    value: 0
+    flag: 0
+    sound: {fileID: 0}
+  - type: 7
+    waitForCompletion: 1
+    actorId: 
+    speaker: 
+    text: 
+    poseName: 
+    position: {x: 0, y: 0}
+    duration: 0.5
+    value: 0
+    flag: 0
+    sound: {fileID: 0}
+  - type: 10
+    waitForCompletion: 1
+    actorId: 
+    speaker: 
+    text: 
+    poseName: 
+    position: {x: 0, y: 0}
+    duration: 0.15
+    value: 0.05
+    flag: 0
+    sound: {fileID: 0}
+  - type: 7
+    waitForCompletion: 1
+    actorId: 
+    speaker: 
+    text: 
+    poseName: 
+    position: {x: 0, y: 0}
+    duration: 0.35
+    value: 0
+    flag: 0
+    sound: {fileID: 0}
+  - type: 10
+    waitForCompletion: 1
+    actorId: 
+    speaker: 
+    text: 
+    poseName: 
+    position: {x: 0, y: 0}
+    duration: 0.15
+    value: 0.05
+    flag: 0
+    sound: {fileID: 0}
+  - type: 7
+    waitForCompletion: 1
+    actorId: 
+    speaker: 
+    text: 
+    poseName: 
+    position: {x: 0, y: 0}
+    duration: 0.9
+    value: 0
+    flag: 0
+    sound: {fileID: 0}
+  - type: 6
+    waitForCompletion: 1
+    actorId: MickBell
+    speaker: 
+    text: 
+    poseName: 
+    position: {x: 0, y: 0}
+    duration: 0
+    value: 0
+    flag: 1
+    sound: {fileID: 0}
+  - type: 2
+    waitForCompletion: 1
+    actorId: Mick
+    speaker: 
+    text: 
+    poseName: RingBell
+    position: {x: 0, y: 0}
+    duration: 0.3
+    value: 0
+    flag: 0
+    sound: {fileID: 0}
+  - type: 10
+    waitForCompletion: 1
+    actorId: 
+    speaker: 
+    text: 
+    poseName: 
+    position: {x: 0, y: 0}
+    duration: 0.8
+    value: 0.015
+    flag: 0
+    sound: {fileID: 0}
+  - type: 7
+    waitForCompletion: 1
+    actorId: 
+    speaker: 
+    text: 
+    poseName: 
+    position: {x: 0, y: 0}
+    duration: 1.2
+    value: 0
+    flag: 0
+    sound: {fileID: 0}
+  - type: 2
+    waitForCompletion: 0
+    actorId: Mick
+    speaker: 
+    text: 
+    poseName: Worried
+    position: {x: 0, y: 0}
+    duration: 0.4
+    value: 0
+    flag: 0
+    sound: {fileID: 0}
+  - type: 7
+    waitForCompletion: 1
+    actorId: 
+    speaker: 
+    text: 
+    poseName: 
+    position: {x: 0, y: 0}
+    duration: 0.3
+    value: 0
+    flag: 0
+    sound: {fileID: 0}
+  - type: 6
+    waitForCompletion: 1
+    actorId: MickBell
+    speaker: 
+    text: 
+    poseName: 
+    position: {x: 0, y: 0}
+    duration: 0
+    value: 0
+    flag: 0
+    sound: {fileID: 0}
+  - type: 0
+    waitForCompletion: 1
+    actorId: 
+    speaker: MICK
+    text: ...Last orders, I suppose.
+    poseName: 
+    position: {x: 0, y: 0}
+    duration: 0
+    value: 0
+    flag: 0
+    sound: {fileID: 0}
+  - type: 1
+    waitForCompletion: 1
+    actorId: 
+    speaker: 
+    text: 
+    poseName: 
+    position: {x: 0, y: 0}
+    duration: 0
+    value: 0
+    flag: 0
+    sound: {fileID: 0}
+  - type: 3
+    waitForCompletion: 1
+    actorId: Dazza
+    speaker: 
+    text: 
+    poseName: 
+    position: {x: -4.05, y: 0.1}
+    duration: 0
+    value: 1.6
+    flag: 0
+    sound: {fileID: 0}
+  - type: 2
+    waitForCompletion: 1
+    actorId: Dazza
+    speaker: 
+    text: 
+    poseName: Reach
+    position: {x: 0, y: 0}
+    duration: 0.35
+    value: 0
+    flag: 0
+    sound: {fileID: 0}
+  - type: 6
+    waitForCompletion: 1
+    actorId: BarBat
+    speaker: 
+    text: 
+    poseName: 
+    position: {x: 0, y: 0}
+    duration: 0
+    value: 0
+    flag: 0
+    sound: {fileID: 0}
+  - type: 6
+    waitForCompletion: 1
+    actorId: DazzaBat
+    speaker: 
+    text: 
+    poseName: 
+    position: {x: 0, y: 0}
+    duration: 0
+    value: 0
+    flag: 1
+    sound: {fileID: 0}
+  - type: 2
+    waitForCompletion: 1
+    actorId: Dazza
+    speaker: 
+    text: 
+    poseName: BatReady
+    position: {x: 0, y: 0}
+    duration: 0.4
+    value: 0
+    flag: 0
+    sound: {fileID: 0}
+  - type: 8
+    waitForCompletion: 1
+    actorId: 
+    speaker: 
+    text: 
+    poseName: 
+    position: {x: -3.6, y: 1.6}
+    duration: 0.8
+    value: 2.4
+    flag: 0
+    sound: {fileID: 0}
+  - type: 0
+    waitForCompletion: 1
+    actorId: 
+    speaker: DAZZA
+    text: Not for us.
+    poseName: 
+    position: {x: 0, y: 0}
+    duration: 0
+    value: 0
+    flag: 0
+    sound: {fileID: 0}
+  - type: 1
+    waitForCompletion: 1
+    actorId: 
+    speaker: 
+    text: 
+    poseName: 
+    position: {x: 0, y: 0}
+    duration: 0
+    value: 0
+    flag: 0
+    sound: {fileID: 0}
+  - type: 7
+    waitForCompletion: 1
+    actorId: 
+    speaker: 
+    text: 
+    poseName: 
+    position: {x: 0, y: 0}
+    duration: 0.3
+    value: 0
+    flag: 0
+    sound: {fileID: 0}
+  - type: 10
+    waitForCompletion: 1
+    actorId: 
+    speaker: 
+    text: 
+    poseName: 
+    position: {x: 0, y: 0}
+    duration: 0.12
+    value: 0.12
+    flag: 0
+    sound: {fileID: 0}
+  - type: 9
+    waitForCompletion: 1
+    actorId: 
+    speaker: 
+    text: 
+    poseName: 
+    position: {x: 0, y: 0}
+    duration: 0.04
+    value: 1
+    flag: 0
+    sound: {fileID: 0}
+  - type: 7
+    waitForCompletion: 1
+    actorId: 
+    speaker: 
+    text: 
+    poseName: 
+    position: {x: 0, y: 0}
+    duration: 0.8
+    value: 0
+    flag: 0
+    sound: {fileID: 0}
