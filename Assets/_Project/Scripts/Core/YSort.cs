@@ -17,7 +17,8 @@ namespace LastOrders.Core
 
         void Awake()
         {
-            renderers = GetComponentsInChildren<SpriteRenderer>();
+            // Include hidden parts (e.g. a weapon that appears later) so they sort correctly once shown.
+            renderers = GetComponentsInChildren<SpriteRenderer>(true);
             baseOrders = new int[renderers.Length];
             for (int i = 0; i < renderers.Length; i++) baseOrders[i] = renderers[i].sortingOrder;
         }

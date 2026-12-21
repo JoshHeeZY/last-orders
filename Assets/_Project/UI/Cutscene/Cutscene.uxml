@@ -1,0 +1,22 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Cutscene.uss" />
+    <ui:VisualElement name="root" class="cutscene-root" picking-mode="Ignore">
+        <ui:VisualElement name="letterbox-top" class="letterbox letterbox--top letterbox--hidden" picking-mode="Ignore" />
+        <ui:VisualElement name="letterbox-bottom" class="letterbox letterbox--bottom letterbox--hidden" picking-mode="Ignore" />
+
+        <ui:VisualElement name="dialogue-box" class="dialogue-box dialogue-box--hidden" picking-mode="Ignore">
+            <ui:Label name="speaker" text="SPEAKER" class="dialogue-speaker" picking-mode="Ignore" />
+            <ui:Label name="dialogue-text" text="Dialogue goes here." class="dialogue-text" picking-mode="Ignore" />
+            <ui:VisualElement name="continue-arrow" class="continue-arrow continue-arrow--hidden" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="skip-hint" class="skip-hint" picking-mode="Ignore">
+            <ui:Label text="HOLD ESC TO SKIP" class="skip-label" picking-mode="Ignore" />
+            <ui:VisualElement class="skip-track" picking-mode="Ignore">
+                <ui:VisualElement name="skip-fill" class="skip-fill" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="fade" class="fade" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>
