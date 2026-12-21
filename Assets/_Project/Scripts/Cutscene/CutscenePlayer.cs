@@ -26,6 +26,8 @@ namespace LastOrders.Cutscene
         [SerializeField] bool playOnStart = true;
         [Tooltip("Seconds skip must be held to skip the cutscene.")]
         [SerializeField] float skipHoldTime = 1f;
+        [Tooltip("Testing aid: show a SKIP button and allow Tab to skip instantly. Only works in the editor and development builds.")]
+        [SerializeField] bool enableTestSkip = true;
 
         readonly Dictionary<string, CutsceneActor> actors = new();
         Vector3 cameraBasePosition;
@@ -34,6 +36,9 @@ namespace LastOrders.Cutscene
         float skipHeldTime;
         bool isPlaying;
         bool isFinishing;
+
+        // Never available to players in release builds.
+        bool TestSkipAvailable => enableTestSkip && (Application.isEditor || Debug.isDebugBuild);
 
         void Awake()
         {
@@ -49,17 +54,34 @@ namespace LastOrders.Cutscene
 
         void Start()
         {
+            cutsceneUI.SetTestSkipButtonVisible(TestSkipAvailable);
+            if (TestSkipAvailable) cutsceneUI.TestSkipClicked += SkipNow;
+
             if (playOnStart) Play();
+        }
+
+        void OnDestroy()
+        {
+            if (cutsceneUI != null) cutsceneUI.TestSkipClicked -= SkipNow;
         }
 
         void Update()
         {
             if (!isPlaying || isFinishing) return;
 
+            if (TestSkipAvailable && GameInput.TestSkipPressed())
+            {
+                SkipNow();
+                return;
+            }
+
             skipHeldTime = GameInput.SkipHeld() ? skipHeldTime + Time.unscaledDeltaTime : 0f;
             cutsceneUI.SetSkipProgress(skipHeldTime / skipHoldTime);
             if (skipHeldTime >= skipHoldTime) Finish(SkipFadeTime);
         }
+
+        /// <summary>Skips straight to the end of the cutscene (testing button / Tab).</summary>
+        public void SkipNow() => Finish(SkipFadeTime);
 
         void LateUpdate()
         {
@@ -103,6 +125,7 @@ namespace LastOrders.Cutscene
                 if (actor != null && actor.TryGetComponent(out CharacterPoser poser)) poser.StopAllCoroutines();
 
             cutsceneUI.SetSkipProgress(0f);
+            cutsceneUI.SetTestSkipButtonVisible(false);
             cutsceneUI.HideDialogue();
             // Runs on the UI's component because StopAllCoroutines above would stop it here.
             cutsceneUI.StartCoroutine(FadeOutAndLoad(fadeTime));

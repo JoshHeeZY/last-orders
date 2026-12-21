@@ -65,5 +65,12 @@ namespace LastOrders.Core
             return (kb != null && kb.escapeKey.isPressed)
                 || (pad != null && pad.startButton.isPressed);
         }
+
+        /// <summary>Instant cutscene skip for testing: Tab. Callers only honour it in the editor and development builds.</summary>
+        public static bool TestSkipPressed()
+        {
+            var kb = Keyboard.current;
+            return kb != null && kb.tabKey.wasPressedThisFrame;
+        }
     }
 }
