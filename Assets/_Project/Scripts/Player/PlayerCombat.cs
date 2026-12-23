@@ -22,6 +22,8 @@ namespace LastOrders.Player
         [SerializeField] int comboLength = 3;
         [SerializeField] float finisherDamageMultiplier = 1.75f;
         [SerializeField] float finisherKnockbackMultiplier = 2.5f;
+        [Tooltip("The finisher's recovery is this many times longer than a normal hit's.")]
+        [SerializeField] float finisherRecoveryMultiplier = 1.5f;
         [Tooltip("How long after an attack you can press again to continue the combo.")]
         [SerializeField] float comboWindow = 0.4f;
         [Tooltip("Presses this early are remembered and used as soon as possible.")]
@@ -73,6 +75,9 @@ namespace LastOrders.Player
 
         public void Equip(WeaponData newWeapon) => weapon = newWeapon != null ? newWeapon : WeaponData.Default;
 
+        /// <summary>Seconds the player can't act after a swing; the finisher recovers more slowly.</summary>
+        public float RecoveryTime(bool finisher) => finisher ? weapon.recovery * finisherRecoveryMultiplier : weapon.recovery;
+
         IEnumerator Attack()
         {
             controller.IsAttacking = true;
@@ -99,7 +104,7 @@ namespace LastOrders.Player
                 yield return null;
             } while (Time.time < activeEnd);
 
-            yield return new WaitForSeconds(finisher ? weapon.recovery * 1.5f : weapon.recovery);
+            yield return new WaitForSeconds(RecoveryTime(finisher));
 
             comboStep = finisher ? 0 : comboStep + 1;
             comboExpiresAt = Time.time + comboWindow;
