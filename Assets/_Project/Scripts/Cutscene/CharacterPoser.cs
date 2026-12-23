@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using LastOrders.Animation;
 using UnityEngine;
 
 namespace LastOrders.Cutscene
@@ -10,154 +11,64 @@ namespace LastOrders.Cutscene
     /// Blends between named <see cref="BodyPose"/>s, adds breathing, an optional looping
     /// front-arm gesture (wiping, ringing a bell) and a walk cycle while moving.
     /// Bones are found by name under this object if they aren't assigned.
-    /// Angles are local Z degrees; with the character facing right, positive swings a limb forward.
     /// </summary>
     public class CharacterPoser : MonoBehaviour
     {
-        /// <summary>Joint angles for one key pose, plus an optional looping front-arm gesture.</summary>
-        [Serializable]
-        public struct BodyPose
-        {
-            public string name;
-            public float torso;
-            public float head;
-            public float frontUpperArm;
-            public float frontForearm;
-            public float backUpperArm;
-            public float backForearm;
-            public float frontThigh;
-            public float frontShin;
-            public float backThigh;
-            public float backShin;
-            public Vector2 hipsOffset;
-            [Tooltip("Degrees the front upper arm swings back and forth (0 = no gesture).")]
-            public float gestureAngle;
-            [Tooltip("Gesture swings per second.")]
-            public float gestureSpeed;
-
-            public static BodyPose Lerp(BodyPose from, BodyPose to, float t) => new()
-            {
-                name = to.name,
-                torso = Mathf.LerpAngle(from.torso, to.torso, t),
-                head = Mathf.LerpAngle(from.head, to.head, t),
-                frontUpperArm = Mathf.LerpAngle(from.frontUpperArm, to.frontUpperArm, t),
-                frontForearm = Mathf.LerpAngle(from.frontForearm, to.frontForearm, t),
-                backUpperArm = Mathf.LerpAngle(from.backUpperArm, to.backUpperArm, t),
-                backForearm = Mathf.LerpAngle(from.backForearm, to.backForearm, t),
-                frontThigh = Mathf.LerpAngle(from.frontThigh, to.frontThigh, t),
-                frontShin = Mathf.LerpAngle(from.frontShin, to.frontShin, t),
-                backThigh = Mathf.LerpAngle(from.backThigh, to.backThigh, t),
-                backShin = Mathf.LerpAngle(from.backShin, to.backShin, t),
-                hipsOffset = Vector2.Lerp(from.hipsOffset, to.hipsOffset, t),
-                gestureAngle = Mathf.Lerp(from.gestureAngle, to.gestureAngle, t),
-                gestureSpeed = Mathf.Lerp(from.gestureSpeed, to.gestureSpeed, t),
-            };
-        }
-
         const string StandPoseName = "Stand";
-        const float FullCircle = Mathf.PI * 2f;
         const float ArrivalDistance = 0.01f;
+        const float FullWalkWeight = 1f;
 
         [Header("Rig (found by name if empty)")]
-        [Tooltip("The object flipped to face left or right. Defaults to the parent of Hips.")]
-        [SerializeField] Transform flipTarget;
-        [SerializeField] Transform hips;
-        [SerializeField] Transform torso;
-        [SerializeField] Transform head;
-        [SerializeField] Transform frontUpperArm;
-        [SerializeField] Transform frontForearm;
-        [SerializeField] Transform backUpperArm;
-        [SerializeField] Transform backForearm;
-        [SerializeField] Transform frontThigh;
-        [SerializeField] Transform frontShin;
-        [SerializeField] Transform backThigh;
-        [SerializeField] Transform backShin;
+        [SerializeField] CutoutRig rig = new();
 
         [Header("Start")]
         [SerializeField] string startPose = StandPoseName;
         [Tooltip("1 = facing right, -1 = facing left.")]
         [SerializeField] int startFacing = 1;
 
-        [Header("Idle")]
-        [SerializeField] float breathHeight = 0.01f;
-        [SerializeField] float breathSpeed = 1.3f;
-        [SerializeField] float breathTorsoAngle = 0.8f;
-
-        [Header("Walk")]
-        [SerializeField] float stepsPerUnit = 1.6f;
-        [SerializeField] float walkThighSwing = 24f;
-        [SerializeField] float walkKneeBend = 32f;
-        [SerializeField] float walkArmSwing = 14f;
-        [SerializeField] float walkBobHeight = 0.04f;
+        [Header("Motion")]
+        [SerializeField] ProceduralMotion motion = new();
 
         [Header("Poses")]
         [SerializeField] List<BodyPose> poses = DefaultPoses();
 
-        BodyPose blendFrom;
-        BodyPose targetPose;
-        BodyPose currentPose;
-        float blendDuration;
-        float blendElapsed;
+        readonly PoseBlender blender = new();
         bool isWalking;
-        float walkPhase;
-        float gesturePhase;
-        Vector3 restHipsPosition;
         float baseFlipScale = 1f;
 
         /// <summary>The name of the pose the character is in or blending to.</summary>
-        public string CurrentPoseName => targetPose.name;
+        public string CurrentPoseName => blender.Target.name;
 
         void Awake()
         {
-            FindMissingBones();
-            restHipsPosition = hips != null ? hips.localPosition : Vector3.zero;
-            if (flipTarget != null) baseFlipScale = Mathf.Abs(flipTarget.localScale.x);
+            rig.Initialize(transform);
+            if (rig.flipTarget != null) baseFlipScale = Mathf.Abs(rig.flipTarget.localScale.x);
 
-            targetPose = currentPose = blendFrom = FindPose(startPose);
+            blender.Snap(FindPose(startPose));
             Face(startFacing);
-            Apply(currentPose, 0f);
+            rig.Apply(blender.Current, 0f);
         }
 
         void Update()
         {
-            if (hips == null) return;
+            if (!rig.IsValid) return;
 
-            blendElapsed += Time.deltaTime;
-            float t = blendDuration > 0f ? Mathf.Clamp01(blendElapsed / blendDuration) : 1f;
-            currentPose = BodyPose.Lerp(blendFrom, targetPose, SmoothStep(t));
-
-            float breath = Mathf.Sin(Time.time * breathSpeed);
-            BodyPose shown = currentPose;
-            shown.torso += breath * breathTorsoAngle;
-
-            if (shown.gestureAngle > 0f)
-            {
-                gesturePhase += shown.gestureSpeed * FullCircle * Time.deltaTime;
-                shown.frontUpperArm += Mathf.Sin(gesturePhase) * shown.gestureAngle;
-            }
-
-            float bob = breath * breathHeight;
-            if (isWalking) bob = AddWalkCycle(ref shown);
-
-            Apply(shown, bob);
+            BodyPose shown = blender.Tick(Time.deltaTime);
+            float bob = motion.AddIdle(ref shown, Time.time, Time.deltaTime);
+            if (isWalking) bob = motion.AddWalk(ref shown, FullWalkWeight);
+            rig.Apply(shown, bob);
         }
 
         /// <summary>Blends to the pose called <paramref name="poseName"/> over <paramref name="duration"/> seconds.</summary>
-        public void SetPose(string poseName, float duration)
-        {
-            blendFrom = currentPose;
-            targetPose = FindPose(poseName);
-            blendDuration = Mathf.Max(0f, duration);
-            blendElapsed = 0f;
-        }
+        public void SetPose(string poseName, float duration) => blender.BlendTo(FindPose(poseName), duration);
 
         /// <summary>Turns to face right (<paramref name="direction"/> &gt;= 0) or left.</summary>
         public void Face(float direction)
         {
-            if (flipTarget == null) return;
-            Vector3 scale = flipTarget.localScale;
+            if (rig.flipTarget == null) return;
+            Vector3 scale = rig.flipTarget.localScale;
             scale.x = baseFlipScale * (direction >= 0f ? 1f : -1f);
-            flipTarget.localScale = scale;
+            rig.flipTarget.localScale = scale;
         }
 
         /// <summary>Walks to <paramref name="worldPosition"/> at <paramref name="speed"/> units per second, facing the way it goes.</summary>
@@ -170,25 +81,12 @@ namespace LastOrders.Cutscene
             while ((transform.position - target).sqrMagnitude > ArrivalDistance * ArrivalDistance)
             {
                 float step = speed * Time.deltaTime;
-                walkPhase += step * stepsPerUnit * Mathf.PI;
+                motion.AdvanceWalk(step);
                 transform.position = Vector3.MoveTowards(transform.position, target, step);
                 yield return null;
             }
             transform.position = target;
             isWalking = false;
-        }
-
-        float AddWalkCycle(ref BodyPose pose)
-        {
-            float swing = Mathf.Sin(walkPhase);
-            pose.frontThigh += swing * walkThighSwing;
-            pose.backThigh -= swing * walkThighSwing;
-            // Each knee bends while its leg swings forward through the step.
-            pose.frontShin -= Mathf.Max(0f, Mathf.Cos(walkPhase)) * walkKneeBend;
-            pose.backShin -= Mathf.Max(0f, -Mathf.Cos(walkPhase)) * walkKneeBend;
-            pose.backUpperArm += swing * walkArmSwing;
-            if (pose.gestureAngle <= 0f) pose.frontUpperArm -= swing * walkArmSwing;
-            return Mathf.Abs(Mathf.Cos(walkPhase)) * walkBobHeight;
         }
 
         BodyPose FindPose(string poseName)
@@ -199,52 +97,6 @@ namespace LastOrders.Cutscene
             Debug.LogWarning($"{name}: no pose called '{poseName}'. Using the first pose instead.", this);
             return poses.Count > 0 ? poses[0] : default;
         }
-
-        void Apply(BodyPose pose, float bobY)
-        {
-            SetAngle(torso, pose.torso);
-            SetAngle(head, pose.head);
-            SetAngle(frontUpperArm, pose.frontUpperArm);
-            SetAngle(frontForearm, pose.frontForearm);
-            SetAngle(backUpperArm, pose.backUpperArm);
-            SetAngle(backForearm, pose.backForearm);
-            SetAngle(frontThigh, pose.frontThigh);
-            SetAngle(frontShin, pose.frontShin);
-            SetAngle(backThigh, pose.backThigh);
-            SetAngle(backShin, pose.backShin);
-            if (hips != null) hips.localPosition = restHipsPosition + new Vector3(pose.hipsOffset.x, pose.hipsOffset.y + bobY, 0f);
-        }
-
-        void FindMissingBones()
-        {
-            hips = OrFindBone(hips, "Hips");
-            torso = OrFindBone(torso, "Torso");
-            head = OrFindBone(head, "Head");
-            frontUpperArm = OrFindBone(frontUpperArm, "FrontUpperArm");
-            frontForearm = OrFindBone(frontForearm, "FrontForearm");
-            backUpperArm = OrFindBone(backUpperArm, "BackUpperArm");
-            backForearm = OrFindBone(backForearm, "BackForearm");
-            frontThigh = OrFindBone(frontThigh, "FrontThigh");
-            frontShin = OrFindBone(frontShin, "FrontShin");
-            backThigh = OrFindBone(backThigh, "BackThigh");
-            backShin = OrFindBone(backShin, "BackShin");
-            if (flipTarget == null && hips != null) flipTarget = hips.parent;
-        }
-
-        Transform OrFindBone(Transform assigned, string boneName)
-        {
-            if (assigned != null) return assigned;
-            foreach (Transform child in GetComponentsInChildren<Transform>(true))
-                if (child.name == boneName) return child;
-            return null;
-        }
-
-        static void SetAngle(Transform joint, float angle)
-        {
-            if (joint != null) joint.localRotation = Quaternion.Euler(0f, 0f, angle);
-        }
-
-        static float SmoothStep(float t) => t * t * (3f - 2f * t);
 
         /// <summary>Starter pose library shared by the cut-out characters.</summary>
         static List<BodyPose> DefaultPoses() => new()

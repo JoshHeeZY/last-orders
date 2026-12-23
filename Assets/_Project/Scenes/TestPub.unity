@@ -495,7 +495,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 681724164}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0.034899496, w: 0.99939084}
+  m_LocalRotation: {x: 0, y: 0, z: 0.034899477, w: 0.99939084}
   m_LocalPosition: {x: 0.04, y: 0.9, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -679,7 +679,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1039616004}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: -0.034899496, w: 0.99939084}
+  m_LocalRotation: {x: 0, y: 0, z: 0.03489945, w: -0.99939084}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -774,7 +774,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1125119063}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: -0.104528464, w: 0.9945219}
+  m_LocalRotation: {x: 0, y: 0, z: 0.104528494, w: -0.9945219}
   m_LocalPosition: {x: -0.08, y: 0.04, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -858,6 +858,7 @@ GameObject:
   - component: {fileID: 1171652767}
   - component: {fileID: 1171652768}
   - component: {fileID: 1171652769}
+  - component: {fileID: 1171652770}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -1036,9 +1037,26 @@ MonoBehaviour:
   comboLength: 3
   finisherDamageMultiplier: 1.75
   finisherKnockbackMultiplier: 2.5
+  finisherRecoveryMultiplier: 1.5
   comboWindow: 0.4
   inputBufferTime: 0.2
   hitCounterTimeout: 1.5
+--- !u!114 &1171652770
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1171652761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7cf412d59f9c1c4785869b994a7a3e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LastOrders.Player.PlayerAnimationDriver
+  cutoutAnimator: {fileID: 1190223560}
+  comboMoveNames:
+  - Swing1
+  - Swing2
 --- !u!1 &1190223558
 GameObject:
   m_ObjectHideFlags: 0
@@ -1048,6 +1066,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1190223559}
+  - component: {fileID: 1190223560}
   m_Layer: 6
   m_Name: Visual
   m_TagString: Untagged
@@ -1071,6 +1090,194 @@ Transform:
   - {fileID: 2111233299}
   m_Father: {fileID: 1171652762}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1190223560
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1190223558}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e338deae80283304394284ae8134111e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LastOrders.Animation.CutoutAnimator
+  rig:
+    flipTarget: {fileID: 0}
+    hips: {fileID: 0}
+    torso: {fileID: 0}
+    head: {fileID: 0}
+    frontUpperArm: {fileID: 0}
+    frontForearm: {fileID: 0}
+    backUpperArm: {fileID: 0}
+    backForearm: {fileID: 0}
+    frontThigh: {fileID: 0}
+    frontShin: {fileID: 0}
+    backThigh: {fileID: 0}
+    backShin: {fileID: 0}
+  motion:
+    breathHeight: 0.01
+    breathSpeed: 1.6
+    breathTorsoAngle: 1.2
+    stepsPerUnit: 1.4
+    walkThighSwing: 26
+    walkKneeBend: 34
+    walkArmSwing: 5
+    walkBobHeight: 0.05
+  stancePose:
+    name: Stance
+    torso: 3
+    head: 2
+    frontUpperArm: 35
+    frontForearm: 118
+    backUpperArm: 45
+    backForearm: 95
+    frontThigh: 16
+    frontShin: -8
+    backThigh: -18
+    backShin: 6
+    hipsOffset: {x: 0, y: -0.04}
+    hipsAngle: 0
+    gestureAngle: 0
+    gestureSpeed: 0
+  hurtPose:
+    name: Hurt
+    torso: 16
+    head: 18
+    frontUpperArm: -15
+    frontForearm: 45
+    backUpperArm: -30
+    backForearm: 35
+    frontThigh: 20
+    frontShin: -14
+    backThigh: -8
+    backShin: 4
+    hipsOffset: {x: -0.06, y: -0.02}
+    hipsAngle: 0
+    gestureAngle: 0
+    gestureSpeed: 0
+  downPose:
+    name: Down
+    torso: 6
+    head: 10
+    frontUpperArm: -10
+    frontForearm: 20
+    backUpperArm: 200
+    backForearm: -5
+    frontThigh: 20
+    frontShin: -10
+    backThigh: 6
+    backShin: -4
+    hipsOffset: {x: -0.2, y: -0.78}
+    hipsAngle: 82
+    gestureAngle: 0
+    gestureSpeed: 0
+  attackMoves:
+  - name: Swing1
+    windupPose:
+      name: Swing1Windup
+      torso: 10
+      head: 4
+      frontUpperArm: 85
+      frontForearm: 140
+      backUpperArm: 95
+      backForearm: 120
+      frontThigh: 12
+      frontShin: -6
+      backThigh: -20
+      backShin: 8
+      hipsOffset: {x: -0.04, y: -0.04}
+      hipsAngle: 0
+      gestureAngle: 0
+      gestureSpeed: 0
+    strikePose:
+      name: Swing1Strike
+      torso: -12
+      head: -4
+      frontUpperArm: 80
+      frontForearm: 8
+      backUpperArm: 70
+      backForearm: 20
+      frontThigh: 26
+      frontShin: -14
+      backThigh: -22
+      backShin: 8
+      hipsOffset: {x: 0.07, y: -0.06}
+      hipsAngle: 0
+      gestureAngle: 0
+      gestureSpeed: 0
+  - name: Swing2
+    windupPose:
+      name: Swing2Windup
+      torso: -8
+      head: -2
+      frontUpperArm: 30
+      frontForearm: 15
+      backUpperArm: 20
+      backForearm: 30
+      frontThigh: 22
+      frontShin: -12
+      backThigh: -16
+      backShin: 6
+      hipsOffset: {x: 0.03, y: -0.07}
+      hipsAngle: 0
+      gestureAngle: 0
+      gestureSpeed: 0
+    strikePose:
+      name: Swing2Strike
+      torso: 6
+      head: 6
+      frontUpperArm: 115
+      frontForearm: 40
+      backUpperArm: 105
+      backForearm: 55
+      frontThigh: 18
+      frontShin: -8
+      backThigh: -20
+      backShin: 6
+      hipsOffset: {x: 0.05, y: -0.02}
+      hipsAngle: 0
+      gestureAngle: 0
+      gestureSpeed: 0
+  - name: Finisher
+    windupPose:
+      name: FinisherWindup
+      torso: 18
+      head: 8
+      frontUpperArm: 140
+      frontForearm: 55
+      backUpperArm: 150
+      backForearm: 45
+      frontThigh: 10
+      frontShin: -4
+      backThigh: -14
+      backShin: 4
+      hipsOffset: {x: -0.05, y: 0.02}
+      hipsAngle: 0
+      gestureAngle: 0
+      gestureSpeed: 0
+    strikePose:
+      name: FinisherStrike
+      torso: -22
+      head: -10
+      frontUpperArm: 60
+      frontForearm: -5
+      backUpperArm: 55
+      backForearm: 5
+      frontThigh: 34
+      frontShin: -24
+      backThigh: -24
+      backShin: 10
+      hipsOffset: {x: 0.12, y: -0.1}
+      hipsAngle: 0
+      gestureAngle: 0
+      gestureSpeed: 0
+  hurtBlendTime: 0.05
+  recoverFromHurtTime: 0.15
+  fallTime: 0.35
+  body: {fileID: 0}
+  hitReaction: {fileID: 0}
+  health: {fileID: 0}
 --- !u!1 &1194857351
 GameObject:
   m_ObjectHideFlags: 0
@@ -1096,7 +1303,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1194857351}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0.08715574, w: 0.9961947}
+  m_LocalRotation: {x: 0, y: 0, z: 0.0871557, w: 0.9961947}
   m_LocalPosition: {x: 0.08, y: 0.04, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1189,7 +1396,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1256735340}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: -0.05233596, w: 0.9986295}
+  m_LocalRotation: {x: 0, y: 0, z: 0.05233605, w: -0.9986295}
   m_LocalPosition: {x: 0, y: -0.4, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1662,7 +1869,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1914149514}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0.06975647, w: 0.9975641}
+  m_LocalRotation: {x: 0, y: 0, z: 0.06975643, w: 0.9975641}
   m_LocalPosition: {x: 0.14, y: 0.76, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1755,7 +1962,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1925884165}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: -0.08715574, w: 0.9961947}
+  m_LocalRotation: {x: 0, y: 0, z: 0.08715612, w: -0.99619466}
   m_LocalPosition: {x: -0.14, y: 0.78, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
